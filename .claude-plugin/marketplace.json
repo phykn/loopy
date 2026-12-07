@@ -1,0 +1,15 @@
+{
+  "name": "loopy",
+  "owner": {
+    "name": "phykn"
+  },
+  "description": "Marketplace for loopy, a skill that reviews and fixes work until only minor issues remain.",
+  "plugins": [
+    {
+      "name": "loopy",
+      "source": "./",
+      "description": "Review-fix loop: a fresh independent reviewer each round, the main session judges findings, a fixer applies them, until only minor issues remain.",
+      "category": "productivity"
+    }
+  ]
+}

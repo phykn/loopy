@@ -1,0 +1,12 @@
+{
+  "name": "loopy",
+  "version": "0.1.0",
+  "description": "Review-fix loop: a fresh independent reviewer each round, the main session judges findings, a fixer applies them, until only minor issues remain.",
+  "author": {
+    "name": "phykn",
+    "url": "https://github.com/phykn"
+  },
+  "homepage": "https://github.com/phykn/loopy",
+  "repository": "https://github.com/phykn/loopy",
+  "license": "MIT"
+}
