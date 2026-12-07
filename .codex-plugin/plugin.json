@@ -1,6 +1,6 @@
 {
   "name": "loopy",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Review-fix loop: a fresh independent reviewer each round, the main session judges findings, a fixer applies them, until only minor issues remain.",
   "author": {
     "name": "phykn",
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Loopy",
     "shortDescription": "Review and fix until only nits are left",
-    "longDescription": "Loopy runs a review-fix loop on code, documents, prompts, or plans. Each round a fresh reviewer subagent that has never seen the history ranks problems by severity, the main session judges which to accept, and a fixer applies them. It stops when a round has no critical or major findings.",
+    "longDescription": "Loopy runs a review-fix loop on code, documents, prompts, or plans. Each round a fresh reviewer subagent that has never seen the history ranks problems by severity, the main session judges which to accept, and a fixer applies them. It stops when a round has no accepted critical or major findings, then fixes the minor ones worth fixing.",
     "developerName": "phykn",
     "category": "Productivity",
     "capabilities": [
@@ -28,7 +28,7 @@
     ],
     "defaultPrompt": [
       "Use Loopy to review this until only minor issues are left.",
-      "독립 리뷰 받아서 사소한 것만 나올 때까지 계속 개선해"
+      "Run a review loop on this plan."
     ],
     "websiteURL": "https://github.com/phykn/loopy",
     "screenshots": []

@@ -12,7 +12,7 @@
 - Spawns a fresh reviewer every round, with no history, so it judges the work as it is
 - Asks which models review and fix, from the ones available
 - Judges each finding before fixing it, and records why it rejected any
-- Stops when a round finds no critical or major problems, then fixes the minor ones worth fixing without another review
+- Stops when a round has no critical or major problems it accepts, then fixes the minor ones worth fixing without another review
 
 ## Install
 
@@ -32,9 +32,9 @@ codex plugin add loopy@loopy
 
 ## Use
 
-Ask in English or Korean, and the skill starts by itself:
+Ask in your own language, and the skill starts by itself:
 
 ```text
 Review src/parser.py until only nits are left
-독립 리뷰 받아서 사소한 것만 나올 때까지 계속 개선해
+Get independent reviews of this plan and keep improving it until only minor issues come up
 ```
