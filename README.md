@@ -12,7 +12,7 @@
 - Spawns a fresh reviewer every round, with no history, so it judges the work as it is
 - Asks which models review and fix, from the ones available
 - Judges each finding before fixing it, and records why it rejected any
-- Stops when a round finds no critical or major problems
+- Stops when a round finds no critical or major problems, then fixes the minor ones worth fixing without another review
 
 ## Install
 

@@ -1,20 +1,20 @@
 ---
 name: loopy
-description: Improve any piece of work (code, docs, prompts, plans, designs) by repeated independent review until only minor issues remain. Each round a fresh reviewer subagent finds problems ranked by severity, the main session decides which to accept, a fixer applies them, and the loop repeats. Use this whenever the user asks to review and improve something repeatedly or "until it's clean", such as "독립 리뷰 받아서 사소한 것만 나올 때까지 계속 개선해", "리뷰 루프 돌려", "리뷰하고 고치는 거 반복해", "review until only nits are left", or "keep reviewing and fixing this", even if they do not name this skill. Not for repeating a task on a time interval.
+description: Improve any piece of work (code, docs, prompts, plans, designs) by repeated independent review until only minor issues remain, then fix the minor ones worth fixing. Each round a fresh reviewer subagent finds problems ranked by severity, the main session decides which to accept, a fixer applies them, and the loop repeats. Use this whenever the user asks to review and improve something repeatedly or "until it's clean", such as "독립 리뷰 받아서 사소한 것만 나올 때까지 계속 개선해", "리뷰 루프 돌려", "리뷰하고 고치는 거 반복해", "review until only nits are left", or "keep reviewing and fixing this", even if they do not name this skill. Not for repeating a task on a time interval.
 ---
 
 # loopy
 
 Review, fix, repeat until only minor issues are left.
 
-- **Orchestrator** (you): writes the goal, picks models, judges findings, checks fixes, decides when to stop.
+- **Orchestrator** (you): asks for the models, writes the goal, judges findings, checks fixes, decides when to stop.
 - **Reviewer**: a fresh subagent every round, so it judges the work as it is, not as the author meant it.
 - **Fixer**: applies the findings you accepted. Since you hand it judged, concrete findings, it can be a cheaper model.
 
 ## Set up
 
-1. **Goal.** Write down in a few sentences what the work is for, including any decisions the user has made. The reviewer judges against this, so keep it the same every round unless the user adds a decision.
-2. **Models.** Find the models your Agent tool can run (its `model` options) and ask the user which one reviews and which one fixes, listing them as the choices, plus "this session itself" for the fixer. A strong reviewer matters most, since what it cannot see stays unfixed; the fixer can be cheaper.
+1. **Models.** First, find the models your Agent tool can run (its `model` options), show them to the user, and ask which one reviews and which one fixes (the fixer can also be this session itself). Guide the choice: the reviewer should be the strongest, since what it cannot see stays unfixed; the fixer works from judged, concrete findings, so it can be a step cheaper.
+2. **Goal.** Write down in a few sentences what the work is for, including any decisions the user has made. The reviewer judges against this, so keep it the same every round unless the user adds a decision.
 3. **Check.** Decide how to confirm a fix broke nothing: tests or a build for code, a careful reread for documents.
 
 ## Each round
@@ -30,14 +30,16 @@ For each problem give severity (critical / major / minor), location, what is wro
 Rank most severe first. If there are no critical or major problems, say so plainly: do not invent issues.
 ```
 
-**Triage.** Reviewers can be wrong, and so can you. For each critical or major finding, look at the spot yourself and re-rate it. Accept what is real and serves the goal. Reject what is wrong, out of scope, or against a user decision, and note why; if a later reviewer raises it again independently, reconsider it once. Ask the user about anything only they can decide. Collect minor findings for the report instead of fixing them.
+**Triage.** Reviewers can be wrong, and so can you. For each critical or major finding, look at the spot yourself and re-rate it. Accept what is real and serves the goal. Reject what is wrong, out of scope, or against a user decision, and note why; if a later reviewer raises it again independently, reconsider it once. Ask the user about anything only they can decide. Set minor findings aside for the finish.
 
 **Fix.** Hand the accepted findings to the fixer with the goal. Tell it to change only what they require, not to commit, and to report what it changed.
 
 **Check.** Look at the actual diff, not just the fixer's report, and run the check. If something broke, send it back or undo that fix before the next round; never undo by discarding the user's uncommitted work.
 
-## Stop
+## Finish
 
-Stop when a round has no accepted critical or major findings. Otherwise run another round.
+When a round has no accepted critical or major findings, the loop is done. Otherwise run another round.
 
-Then report briefly: rounds run, what was fixed, what was rejected and why, and the remaining minor findings.
+Then go through the minor findings still relevant to the final work. Fix the ones worth fixing for the goal, and skip ones that are mere taste or conflict with each other, noting why. Run the check on these fixes, but do not review again: a fresh reviewer always finds new minor issues, so another review would never end.
+
+Report briefly: rounds run, what was fixed, what was rejected or skipped and why.
